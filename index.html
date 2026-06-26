@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lushin Sales Playbook 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16204d;
+    --navy-2:#1e2a5e;
+    --ink:#222a45;
+    --slate:#5b6172;
+    --slate-2:#7c8295;
+    --coral:#ef4a52;
+    --coral-dk:#d23b43;
+    --salmon:#f4a48d;
+    --salmon-bg:#fbe7df;
+    --sky:#2b9fe0;
+    --green:#2ea36b;
+    --paper:#ffffff;
+    --mist:#f5f7fb;
+    --mist-2:#eef1f8;
+    --line:#e3e7f1;
+    --shadow:0 1px 2px rgba(22,32,77,.06),0 8px 28px rgba(22,32,77,.07);
+    --shadow-lg:0 18px 50px rgba(22,32,77,.16);
+    --r:14px;
+    --nav-w:286px;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--mist);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4,.display{font-family:'Archivo',sans-serif;letter-spacing:-.015em}
+  a{color:var(--sky);text-decoration:none}
+
+  /* ============ LAYOUT ============ */
+  .shell{display:flex;min-height:100vh}
+
+  /* ============ SIDEBAR ============ */
+  .sidebar{
+    width:var(--nav-w);
+    flex:0 0 var(--nav-w);
+    background:var(--navy);
+    color:#cdd4ec;
+    position:fixed;
+    top:0;left:0;bottom:0;
+    display:flex;flex-direction:column;
+    z-index:50;
+    border-right:1px solid rgba(255,255,255,.06);
+  }
+  .brand{
+    padding:22px 22px 16px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    flex:0 0 auto;
+  }
+  .brand .lock{display:flex;align-items:center;gap:10px}
+  .brand .shield{
+    width:30px;height:30px;border-radius:7px;
+    background:linear-gradient(135deg,var(--sky),#1c6fb5);
+    display:grid;place-items:center;flex:0 0 auto;
+    box-shadow:0 4px 12px rgba(43,159,224,.4);
+  }
+  .brand .shield svg{width:17px;height:17px}
+  .brand .word{font-family:'Archivo';font-weight:800;color:#fff;font-size:1.02rem;line-height:1.1;letter-spacing:.02em}
+  .brand .sub{font-size:.66rem;letter-spacing:.22em;color:var(--sky);text-transform:uppercase;font-weight:600;margin-top:2px}
+
+  .search-wrap{padding:14px 16px;flex:0 0 auto}
+  .search{
+    width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    color:#fff;border-radius:9px;padding:9px 12px 9px 34px;font-size:.85rem;font-family:inherit;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%237f8bc0' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:11px center;
+  }
+  .search::placeholder{color:#7f8bc0}
+  .search:focus{outline:none;border-color:var(--sky);background-color:rgba(255,255,255,.1)}
+
+  .nav{flex:1 1 auto;overflow-y:auto;padding:4px 12px 26px}
+  .nav::-webkit-scrollbar{width:8px}
+  .nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+  .nav-group{margin-top:18px}
+  .nav-group-label{
+    font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    color:#6f7cb0;padding:0 10px 7px;display:flex;align-items:center;gap:8px;
+  }
+  .nav-group-label::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.07)}
+  .nav-link{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    background:none;border:none;color:#c2c9e6;font-family:inherit;font-size:.86rem;font-weight:500;
+    padding:8px 10px;border-radius:8px;cursor:pointer;transition:.16s;line-height:1.3;
+  }
+  .nav-link .dot{width:5px;height:5px;border-radius:50%;background:#3a467e;flex:0 0 auto;transition:.16s}
+  .nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-link:hover .dot{background:var(--sky)}
+  .nav-link.active{background:rgba(43,159,224,.16);color:#fff;font-weight:600}
+  .nav-link.active .dot{background:var(--coral);box-shadow:0 0 0 3px rgba(239,74,82,.22)}
+  .nav-link.is-hidden{display:none}
+  .nav-group.is-hidden{display:none}
+
+  /* ============ MAIN ============ */
+  .main{margin-left:var(--nav-w);flex:1 1 auto;min-width:0}
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(245,247,251,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:12px 34px;display:flex;align-items:center;gap:14px;
+  }
+  .hamburger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:7px;cursor:pointer;background:#fff}
+  .hamburger svg{width:18px;height:18px;display:block;stroke:var(--navy)}
+  .crumb{font-size:.8rem;color:var(--slate-2);font-weight:500;flex:1 1 auto;min-width:0}
+  .crumb b{color:var(--ink)}
+  .topbtn{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;
+    font-family:inherit;font-size:.78rem;font-weight:600;color:var(--slate);cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;
+  }
+  .topbtn:hover{border-color:var(--sky);color:var(--navy)}
+  .topbtn svg{width:14px;height:14px}
+
+  .content{padding:42px 34px 90px;max-width:calc(var(--maxw) + 68px);margin:0 auto}
+  .panel{display:none;animation:fade .32s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ============ TYPE / PRIMITIVES ============ */
+  .eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--coral);display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--coral);border-radius:2px}
+  h1.page{font-size:clamp(2.1rem,5vw,3rem);font-weight:900;color:var(--navy);line-height:1.02;margin:0 0 16px}
+  .lede{font-size:1.12rem;color:var(--slate);max-width:62ch;margin:0 0 8px}
+  h2.sec{font-size:1.5rem;font-weight:800;color:var(--navy);margin:46px 0 16px;display:flex;align-items:center;gap:11px}
+  h2.sec .num{font-size:.85rem;color:var(--coral);font-weight:800;border:2px solid var(--salmon);border-radius:8px;padding:2px 9px;letter-spacing:0}
+  h3.sub{font-size:1.12rem;font-weight:700;color:var(--ink);margin:30px 0 10px}
+  p{margin:0 0 14px}
+  .muted{color:var(--slate)}
+  ul.clean{list-style:none;padding:0;margin:0 0 16px}
+  ul.clean li{position:relative;padding:5px 0 5px 26px;color:var(--slate)}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--sky)}
+  ul.arrow li::before{content:"›";left:2px;top:3px;width:auto;height:auto;background:none;color:var(--coral);font-size:1.1rem;font-weight:800;line-height:1}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+
+  /* navy panel (matches PDF callouts) */
+  .navy-panel{background:var(--navy-2);color:#dfe4f5;border-radius:var(--r);padding:26px 28px}
+  .navy-panel h3{color:#fff;margin-top:0}
+  .navy-panel .lbl{color:#9fb0e6;font-weight:700;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px}
+  .navy-panel .lbl:first-child{margin-top:0}
+  .navy-panel ul.clean li{color:#cdd5ee}
+  .navy-panel ul.clean li::before{background:var(--sky)}
+
+  /* script / quote block (the coral callouts) */
+  .script{
+    background:var(--salmon-bg);border:1px solid #f3cdbe;border-left:4px solid var(--coral);
+    border-radius:12px;padding:18px 22px;margin:18px 0;position:relative;
+  }
+  .script .tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--coral-dk);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .script p{font-style:italic;color:#7a3528;margin:0;font-size:1.02rem;line-height:1.55}
+  .script p + p{margin-top:12px}
+
+  .keyidea{display:flex;gap:12px;background:var(--mist-2);border-radius:10px;padding:14px 18px;margin:16px 0;align-items:flex-start}
+  .keyidea .k{font-family:'Archivo';font-weight:800;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);flex:0 0 auto;padding-top:2px}
+  .keyidea p{margin:0;color:var(--ink);font-weight:500}
+
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:999px}
+  .pill.sky{background:#e4f2fb;color:#1c6fb5}
+  .pill.coral{background:var(--salmon-bg);color:var(--coral-dk)}
+  .pill.green{background:#e3f4ec;color:#1e7a4d}
+
+  /* ============ HOME ============ */
+  .hero{
+    background:linear-gradient(150deg,var(--navy) 0%,#0f1838 60%,#1a2658 100%);
+    border-radius:22px;padding:54px 46px;color:#fff;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-90px;bottom:-120px;width:340px;height:340px;
+    border:36px solid rgba(239,74,82,.16);border-radius:50%;
+  }
+  .hero::before{
+    content:"";position:absolute;right:30px;top:-60px;width:180px;height:180px;
+    border:22px solid rgba(43,159,224,.14);border-radius:50%;
+  }
+  .hero .yr{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--sky);position:relative}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:900;line-height:.94;margin:14px 0 0;position:relative}
+  .hero .thesis{font-size:1.5rem;font-family:'Archivo';font-weight:600;color:#fff;margin:26px 0 6px;position:relative}
+  .hero .thesis .accent{color:var(--coral)}
+  .hero .creed{max-width:54ch;color:#bcc6ea;position:relative;font-size:1.02rem;margin-top:10px}
+  .lock-foot{display:flex;align-items:center;gap:14px;margin-top:34px;position:relative}
+  .lock-foot .sandler{font-family:'Archivo';font-weight:700;letter-spacing:.28em;font-size:.82rem;color:#cdd5ee}
+  .lock-foot .bar{width:1px;height:20px;background:rgba(255,255,255,.25)}
+
+  .jump-h{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--slate-2);margin:42px 0 16px}
+  .jump-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .jump{
+    text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;
+    cursor:pointer;transition:.18s;font-family:inherit;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .jump:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .jump .ic{width:38px;height:38px;border-radius:10px;background:var(--mist-2);display:grid;place-items:center;margin-bottom:14px}
+  .jump .ic svg{width:20px;height:20px;stroke:var(--navy)}
+  .jump h4{font-size:1.02rem;font-weight:700;color:var(--navy);margin:0 0 5px}
+  .jump p{font-size:.84rem;color:var(--slate);margin:0;line-height:1.45}
+  .jump .go{position:absolute;top:18px;right:18px;color:var(--line);font-size:1.1rem;transition:.18s}
+  .jump:hover .go{color:var(--coral);transform:translate(3px,-3px)}
+
+  /* ============ TARGET (good/bad) ============ */
+  .gb{border-radius:var(--r);padding:24px 26px;border:1px solid}
+  .gb.good{background:#eef8f1;border-color:#c8e8d4}
+  .gb.bad{background:#fdeef0;border-color:#f6ccd2}
+  .gb h3{margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .gb.good h3{color:#1e7a4d}.gb.bad h3{color:var(--coral-dk)}
+  .gb .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+  .gb.good .badge{background:var(--green)}.gb.bad .badge{background:var(--coral)}
+  .gb .badge svg{width:16px;height:16px;stroke:#fff;stroke-width:2.4}
+  .gb ul{list-style:none;padding:0;margin:14px 0 0}
+  .gb li{padding:7px 0 7px 24px;position:relative;color:#3a4a40;font-size:.92rem;border-top:1px solid rgba(0,0,0,.05)}
+  .gb.bad li{color:#6b3a40}
+  .gb li:first-of-type{border-top:none}
+  .gb li::before{position:absolute;left:0;top:7px;font-weight:800}
+  .gb.good li::before{content:"✓";color:var(--green)}
+  .gb.bad li::before{content:"✕";color:var(--coral)}
+
+  /* ============ 4S ============ */
+  .s-step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  .s-step:first-of-type{border-top:none}
+  .s-step .letter{font-family:'Archivo';font-weight:900;font-size:2.6rem;color:#fff;background:var(--navy);border-radius:14px;width:64px;height:64px;display:grid;place-items:center;line-height:1}
+  .s-step:nth-child(2) .letter{background:var(--coral)}
+  .s-step:nth-child(3) .letter{background:var(--sky)}
+  .s-step:nth-child(4) .letter{background:var(--navy-2)}
+  .s-step:nth-child(5) .letter{background:var(--green)}
+  .s-step h3{margin:0 0 4px;color:var(--navy)}
+  .s-step .role{font-size:.82rem;color:var(--slate-2);font-weight:600;margin-bottom:8px}
+
+  /* ============ DELIVER (numbered) ============ */
+  .deliver{counter-reset:d;display:grid;gap:14px;margin-top:18px}
+  .deliver .d{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;align-items:flex-start;box-shadow:var(--shadow)}
+  .deliver .d .n{counter-increment:d;font-family:'Archivo';font-weight:800;color:var(--coral);font-size:1.3rem;flex:0 0 auto;width:34px}
+  .deliver .d .n::before{content:counter(d)}
+  .deliver .d h4{margin:0 0 3px;color:var(--navy)}
+  .deliver .d p{margin:0;color:var(--slate);font-size:.92rem}
+
+  /* ============ SALES PROCESS ROAD ============ */
+  .road{position:relative;margin:24px 0 8px}
+  .stage{
+    display:grid;grid-template-columns:54px 1fr;gap:18px;position:relative;padding-bottom:8px;
+  }
+  .stage .rail{display:flex;flex-direction:column;align-items:center}
+  .stage .marker{
+    width:54px;height:54px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+    color:#fff;font-family:'Archivo';font-weight:800;font-size:1.3rem;box-shadow:var(--shadow);z-index:2;
+  }
+  .stage .line{width:3px;flex:1;background:repeating-linear-gradient(var(--salmon) 0 8px,transparent 8px 16px);margin:4px 0;min-height:18px}
+  .stage:last-child .line{display:none}
+  .stage-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    margin-bottom:18px;box-shadow:var(--shadow);width:100%;
+  }
+  .stage-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;
+    padding:16px 20px;cursor:pointer;font-family:inherit}
+  .stage-head .gate{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .stage-head h3{margin:0;color:var(--navy);font-size:1.16rem;flex:1}
+  .stage-head .chev{transition:.25s;color:var(--slate-2)}
+  .stage-card.open .chev{transform:rotate(180deg)}
+  .stage-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .stage-body-inner{padding:0 20px 20px}
+  .stage-body ol{margin:0;padding-left:22px;color:var(--slate)}
+  .stage-body ol li{padding:4px 0}
+  .stage-body ol ol{margin:4px 0}
+  .m-uc{background:var(--navy)}.m-q{background:var(--coral)}.m-c{background:var(--sky)}
+  .gate-uc{color:var(--navy)}.gate-q{color:var(--coral)}.gate-c{color:var(--sky)}
+
+  /* ============ ACCORDION (road blocks) ============ */
+  .acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:#fff;box-shadow:var(--shadow)}
+  .acc-head{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:none;padding:16px 20px;cursor:pointer;font-family:inherit}
+  .acc-head .blk{width:32px;height:32px;border-radius:8px;background:var(--salmon-bg);display:grid;place-items:center;flex:0 0 auto}
+  .acc-head .blk svg{width:16px;height:16px;stroke:var(--coral)}
+  .acc-head h3{margin:0;font-size:1.04rem;color:var(--navy);flex:1}
+  .acc-head .chev{color:var(--slate-2);transition:.25s}
+  .acc.open .chev{transform:rotate(180deg)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .acc-body-inner{padding:4px 20px 20px}
+  .acc.is-hidden{display:none}
+  .qa{margin:0 0 14px}
+  .qa .q{font-weight:700;color:var(--ink);margin:14px 0 6px}
+  .qa ul.arrow li{font-size:.95rem;padding:4px 0 4px 22px}
+  .lineq{background:var(--mist);border-radius:8px;padding:11px 15px;margin:7px 0;border-left:3px solid var(--sky);font-style:italic;color:var(--navy);font-size:.95rem}
+
+  /* ============ TOOLS (builder / worksheet) ============ */
+  .tool{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .tool-head{background:var(--navy);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:12px}
+  .tool-head svg{width:20px;height:20px;stroke:var(--sky)}
+  .tool-head h3{margin:0;color:#fff;font-size:1.16rem}
+  .tool-head p{margin:2px 0 0;color:#aeb8e0;font-size:.84rem}
+  .tool-body{padding:24px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .field label .hint{color:var(--slate-2);font-weight:400}
+  .field input,.field textarea,.field select{
+    width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-family:inherit;
+    font-size:.92rem;color:var(--ink);background:var(--mist);transition:.15s;resize:vertical;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--sky);background:#fff;box-shadow:0 0 0 3px rgba(43,159,224,.12)}
+  .field textarea{min-height:62px;line-height:1.5}
+  .preview{
+    background:var(--salmon-bg);border:1px dashed var(--salmon);border-radius:12px;padding:20px 22px;margin-top:6px;
+    font-style:italic;color:#7a3528;line-height:1.6;min-height:60px;white-space:pre-wrap;
+  }
+  .preview.empty{color:#b08a7e;font-style:normal}
+  .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .btn{font-family:inherit;font-weight:600;font-size:.86rem;border-radius:9px;padding:10px 18px;cursor:pointer;border:1px solid transparent;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:var(--coral);color:#fff}
+  .btn-primary:hover{background:var(--coral-dk)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--slate)}
+  .btn-ghost:hover{border-color:var(--sky);color:var(--navy)}
+
+  /* worksheet */
+  .ws-q{margin-bottom:20px}
+  .ws-q .qlabel{font-weight:700;color:var(--navy);margin-bottom:4px;font-size:.98rem}
+  .ws-q .qsub{font-size:.84rem;color:var(--slate-2);margin-bottom:8px}
+
+  /* timeline */
+  .tl{position:relative;padding-left:8px}
+  .tl-item{display:grid;grid-template-columns:90px 1fr;gap:20px;position:relative;padding-bottom:8px}
+  .tl-week{font-family:'Archivo';font-weight:800;color:var(--sky);font-size:.92rem;text-align:right;padding-top:14px}
+  .tl-rail{position:relative;display:flex;flex-direction:column;align-items:center}
+  .tl-node{width:14px;height:14px;border-radius:50%;background:var(--sky);border:3px solid #fff;box-shadow:0 0 0 2px var(--sky);margin-top:18px;z-index:2}
+  .tl-line{width:2px;flex:1;background:var(--line);margin-top:4px}
+  .tl-item:last-child .tl-line{display:none}
+  .tl-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px;box-shadow:var(--shadow);width:100%}
+  .tl-card h4{margin:0 0 8px;color:var(--navy)}
+
+  /* one liners */
+  .ol{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+  .ol .trigger{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--navy);margin-bottom:12px}
+  .ol .trigger .d{width:11px;height:11px;border-radius:50%;background:var(--sky)}
+  .ol .comeback{background:var(--mist);border-radius:9px;padding:12px 16px;margin:8px 0;border-left:3px solid var(--coral);color:var(--navy);font-style:italic}
+  .ol.tbd{border-style:dashed;background:var(--mist);box-shadow:none}
+  .ol.tbd .trigger{color:var(--slate-2)}
+  .ol.tbd .trigger .d{background:var(--slate-2)}
+
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow-lg);z-index:200;transition:transform .3s;display:flex;align-items:center;gap:8px}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast svg{width:16px;height:16px;stroke:var(--sky)}
+
+  .scrim{display:none;position:fixed;inset:0;background:rgba(15,24,56,.5);z-index:40}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:980px){
+    .jump-grid,.g3{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    :root{--nav-w:280px}
+    .sidebar{transform:translateX(-100%);transition:transform .3s}
+    .sidebar.open{transform:none}
+    .main{margin-left:0}
+    .hamburger{display:inline-flex}
+    .scrim.show{display:block}
+    .content{padding:28px 18px 80px}
+    .topbar{padding:12px 18px}
+    .hero{padding:38px 26px}
+    .g2,.jump-grid,.g3{grid-template-columns:1fr}
+    .s-step{grid-template-columns:48px 1fr;gap:14px}
+    .s-step .letter{width:48px;height:48px;font-size:2rem}
+    .tl-item{grid-template-columns:62px 1fr;gap:12px}
+  }
+  @media print{
+    .sidebar,.topbar,.scrim,.btnrow,.jump-grid,.jump-h{display:none!important}
+    .main{margin-left:0}.panel{display:block!important}
+    .content{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="lock">
+        <div class="shield">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/></svg>
+        </div>
+        <div>
+          <div class="word">LUSHIN</div>
+          <div class="sub">Sales Playbook</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input class="search" id="navSearch" type="text" placeholder="Search the playbook…" autocomplete="off">
+    </div>
+
+    <nav class="nav" id="nav"><!-- built by JS --></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="crumb" id="crumb">Lushin Sales Playbook <b>· 2026</b></div>
+      <button class="topbtn" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+        Print
+      </button>
+    </div>
+
+    <div class="content">
+
+      <!-- ========== HOME ========== -->
+      <section class="panel active" id="p-home" data-title="Home">
+        <div class="hero">
+          <div class="yr">Sandler × Lushin · 2026</div>
+          <h1>Sales<br>Playbook</h1>
+          <div class="thesis">“Lift While You <span class="accent">Climb</span>”</div>
+          <p class="creed">We succeed by helping others succeed. We don't chase deals at the expense of the client, the team, or the long‑term relationship. We tell the truth when it's uncomfortable, challenge when it matters, and walk away when it's not a fit. Our job isn't just to close business — it's to leave every prospect, client, and teammate better than we found them.</p>
+          <div class="lock-foot">
+            <span class="sandler">SANDLER</span>
+            <span class="bar"></span>
+            <span class="sandler" style="letter-spacing:.06em;color:#fff">LUSHIN</span>
+          </div>
+        </div>
+
+        <div class="jump-h">Jump in</div>
+        <div class="jump-grid">
+          <button class="jump" data-go="approach">
+            <span class="go">↗</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+            <h4>The 4S Model</h4><p>How we diagnose growth: Strategy, Structure, Staff, Skills.</p>
+          </button>
+          <button class="jump" data-go="commercial">
+            <span class="go">↗</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M3 10v4h4l5 4V6L7 10H3zM16 8a5 5 0 0 1 0 8"/></svg></div>
+            <h4>30‑Second Commercial</h4><p>Build your problem‑first pitch and copy it for outreach.</p>
+          </button>
+          <button class="jump" data-go="process">
+            <span class="go">↗</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+            <h4>Sales Process</h4><p>The road from first conversation to closable — gate by gate.</p>
+          </button>
+          <button class="jump" data-go="precall">
+            <span class="go">↗</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M9 11l3 3 8-8M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <h4>Pre‑Call Plan</h4><p>Fill out the prep worksheet before every meeting.</p>
+          </button>
+          <button class="jump" data-go="roadblocks">
+            <span class="go">↗</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+            <h4>Road Blocks</h4><p>Searchable comebacks for the objections you'll actually hear.</p>
+          </button>
+          <button class="jump" data-go="seia">
+            <span class="go">↗</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <h4>Selling the SEIA</h4><p>Surface, challenge, position — sell clarity, not a tool.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== COMPANY OVERVIEW ========== -->
+      <section class="panel" id="p-overview" data-title="Company Overview">
+        <div class="eyebrow">Foundation</div>
+        <h1 class="page">Company Overview</h1>
+        <p class="lede">Lushin provides sales training, management consulting, and leadership coaching to clients of all sizes across the U.S.</p>
+        <div class="grid g2" style="margin-top:30px">
+          <div class="card">
+            <span class="pill sky">Mission</span>
+            <p class="muted" style="margin-top:14px">We provide world‑class consulting, coaching, and training to organizations and individuals so they may achieve their fullest potential and become the best version of themselves.</p>
+          </div>
+          <div class="card">
+            <span class="pill coral">Vision</span>
+            <p class="muted" style="margin-top:14px">To be a nationally recognized source for unlocking the potential for growth and excellence in organizations and individuals.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== OUR APPROACH (4S) ========== -->
+      <section class="panel" id="p-approach" data-title="Our Approach — 4S Model">
+        <div class="eyebrow">Foundation</div>
+        <h1 class="page">Our Approach</h1>
+        <p class="lede">The 4S Model. We work top‑down — Strategy, Structure, Staff, then Skills. Each layer has to hold before the next one matters.</p>
+
+        <div class="card" style="margin-top:30px;padding:8px 26px">
+          <div class="s-step">
+            <div class="letter">S</div>
+            <div>
+              <h3>Strategy <span class="muted" style="font-weight:400;font-size:.9rem">— understand it</span></h3>
+              <p class="role">Turning leadership's aspirational goals into a clear sales strategy.</p>
+              <ul class="clean"><li>Expanding wallet share</li><li>Winning new logos</li><li>Growing market share</li><li>Supporting acquisition or integration</li></ul>
+              <div class="keyidea"><span class="k">Key idea</span><p>If the strategy isn't clear, everything downstream becomes reactive.</p></div>
+            </div>
+          </div>
+          <div class="s-step">
+            <div class="letter">S</div>
+            <div>
+              <h3>Structure <span class="muted" style="font-weight:400;font-size:.9rem">— build it</span></h3>
+              <p class="role">Developing the system that supports the strategy. Find what's missing or inconsistent.</p>
+              <ul class="clean"><li>Sales process with clearly defined milestones</li><li>Pipeline stages with defined "gates"</li><li>Prospecting cadence and messaging</li><li>Structure for manager 1:1s and coaching</li></ul>
+              <div class="keyidea"><span class="k">Key idea</span><p>Without structure, results depend on individual effort and interpretation.</p></div>
+            </div>
+          </div>
+          <div class="s-step">
+            <div class="letter">S</div>
+            <div>
+              <h3>Staff <span class="muted" style="font-weight:400;font-size:.9rem">— evaluate it</span></h3>
+              <p class="role">Are the right people in the right roles?</p>
+              <ul class="clean"><li>Who can rise to the level the strategy requires</li><li>Where gaps are preventing growth</li><li>What needs to be developed vs. replaced</li></ul>
+              <div class="keyidea"><span class="k">Key idea</span><p>Not every performance issue is a skill issue. Some are people or role‑alignment issues.</p></div>
+            </div>
+          </div>
+          <div class="s-step">
+            <div class="letter">S</div>
+            <div>
+              <h3>Skills <span class="muted" style="font-weight:400;font-size:.9rem">— develop it</span></h3>
+              <p class="role">Getting the right people able to execute what we're asking. This is where training comes in.</p>
+              <ul class="clean"><li>Build the specific behaviors required to execute the strategy</li><li>Reinforce those behaviors through coaching</li><li>Drive consistent application over time</li></ul>
+              <div class="keyidea"><span class="k">Key idea</span><p>Skills matter — but only after Strategy, Structure, and Staff are aligned.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== WHAT WE SELL ========== -->
+      <section class="panel" id="p-sell" data-title="What We Sell">
+        <div class="eyebrow">Foundation</div>
+        <h1 class="page">What We Sell</h1>
+        <p class="lede">We don't sell "training." We sell <b style="color:var(--navy)">behavior change that drives measurable business outcomes</b> in sales organizations. Everything else is how we deliver that.</p>
+
+        <h2 class="sec">What we do</h2>
+        <ul class="clean">
+          <li>Create consistent sales performance</li>
+          <li>Build managers who can drive results, not just manage people</li>
+          <li>Install processes that don't rely on individual talent or personality</li>
+        </ul>
+
+        <h2 class="sec">How we deliver it</h2>
+        <div class="deliver">
+          <div class="d"><span class="n"></span><div><h4>Diagnostics</h4><p>An objective evaluation of the sales organization, team, and individuals.</p></div></div>
+          <div class="d"><span class="n"></span><div><h4>Coaching</h4><p>Ongoing coaching with managers and/or teams.</p></div></div>
+          <div class="d"><span class="n"></span><div><h4>Training</h4><p>Structured sessions that teach specific sales and management behaviors.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ========== TARGET PROSPECT ========== -->
+      <section class="panel" id="p-target" data-title="Target Prospect">
+        <div class="eyebrow">Foundation</div>
+        <h1 class="page">Understanding the Target</h1>
+        <p class="lede">Know who you're for — and who you're not. Calling the fit early protects everyone's time.</p>
+        <div class="grid g2" style="margin-top:30px">
+          <div class="gb good">
+            <h3><span class="badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5"/></svg></span>Ideal Client Profile</h3>
+            <ul>
+              <li>President actively involved</li>
+              <li>5–25 sellers, 1–4 sales managers</li>
+              <li>Either high‑margin or high‑volume business</li>
+              <li>Doing well already</li>
+              <li>Has to <b>find</b> business AND <b>retain</b> it</li>
+              <li>Not a price leader</li>
+            </ul>
+          </div>
+          <div class="gb bad">
+            <h3><span class="badge"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Red‑Flag Prospects</h3>
+            <ul>
+              <li>CEO gives you the "how"</li>
+              <li>Unrealistic expectations</li>
+              <li>We're their "last resort"</li>
+              <li>Leadership commitment is lacking</li>
+              <li>They want to outsource responsibility</li>
+              <li>Indecisive</li>
+              <li>No goals or path to ROI</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PROSPECTING OVERVIEW ========== -->
+      <section class="panel" id="p-prospecting" data-title="Prospecting Strategies">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Prospecting Strategies</h1>
+        <p class="lede">Six ways to create conversations. Each has its own cadence, its own behaviors, and its own moment to lean in.</p>
+        <div class="grid g3" style="margin-top:30px">
+          <button class="jump" data-go="freetalks"><span class="go">↗</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h4>Free Talks</h4><p>Periodic · high impact</p></button>
+          <button class="jump" data-go="referrals"><span class="go">↗</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 0M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.7"/></svg></div><h4>Referrals</h4><p>Quarterly focus</p></button>
+          <button class="jump" data-go="cold"><span class="go">↗</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><h4>Cold Prospecting</h4><p>Daily</p></button>
+          <button class="jump" data-go="networking"><span class="go">↗</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M22 12h-4M6 12H2M19 5l-3 3M8 16l-3 3M19 19l-3-3M8 8 5 5"/></svg></div><h4>Networking</h4><p>Curated rooms</p></button>
+          <button class="jump" data-go="partnerships"><span class="go">↗</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="m8 3 4 4 4-4M3 8l4 4-4 4M21 8l-4 4 4 4M8 21l4-4 4 4"/></svg></div><h4>Strategic Partnerships</h4><p>Sell‑through & advisors</p></button>
+          <button class="jump" data-go="expansion"><span class="go">↗</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M3 17l6-6 4 4 8-8M21 7v6h-6"/></svg></div><h4>Client Expansion</h4><p>Grow existing accounts</p></button>
+        </div>
+      </section>
+
+      <!-- ========== FREE TALKS ========== -->
+      <section class="panel" id="p-freetalks" data-title="Free Talks">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Free Talks</h1>
+        <p class="lede">Workshops, events, speaking. Delivering value upfront through presentations that create awareness, credibility, and demand.</p>
+        <span class="pill sky" style="margin-top:6px">Cadence · Periodic, high‑impact when executed well</span>
+
+        <div class="navy-panel" style="margin-top:26px">
+          <div class="lbl">How opportunities are uncovered</div>
+          <ul class="clean"><li>Audience members recognize their own challenges during the talk</li><li>Leaders engage after the session with questions or interest</li><li>Follow‑up conversations reveal deeper issues</li></ul>
+          <div class="lbl">What the salesperson does</div>
+          <ul class="clean"><li>Delivers a focused, problem‑driven session — not a content dump</li><li>Creates moments where the audience sees themselves in the problem</li><li>Drives a clear next step (conversation, assessment, follow‑up)</li></ul>
+          <div class="lbl">Key behaviors</div>
+          <ul class="clean"><li>Teach in a way that creates tension, not comfort</li><li>Avoid over‑explaining or "giving everything away" without context</li><li>Intentionally identify who in the room is leaning in</li></ul>
+        </div>
+      </section>
+
+      <!-- ========== REFERRALS ========== -->
+      <section class="panel" id="p-referrals" data-title="Referrals">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Referrals</h1>
+        <p class="lede">Creating introductions from satisfied clients — built on clear, measurable results.</p>
+        <span class="pill green" style="margin-top:6px">Cadence · Quarterly focus</span>
+
+        <div class="grid g2" style="margin-top:26px">
+          <div class="card">
+            <h3 class="sub" style="margin-top:0">When opportunities open up</h3>
+            <ul class="clean"><li>After clear, measurable impact</li><li>When clients express confidence in the work</li><li>When clients reference peers facing similar issues</li></ul>
+          </div>
+          <div class="card">
+            <h3 class="sub" style="margin-top:0">What the salesperson does</h3>
+            <ul class="clean"><li>Asks directly for introductions</li><li>Makes it easy for the client to connect you</li><li>Targets specific types of leaders or companies</li></ul>
+          </div>
+        </div>
+
+        <div class="script">
+          <div class="tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>The referral ask</div>
+          <p>"We tend to work best with CEOs or VPs of Sales of growing teams who are relying on their managers to drive results without a consistent process — and it usually leads to inconsistent pipelines and missed targets. Who comes to mind that fits that profile that you'd feel comfortable introducing me to?"</p>
+        </div>
+      </section>
+
+      <!-- ========== COLD PROSPECTING ========== -->
+      <section class="panel" id="p-cold" data-title="Cold Prospecting">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Cold Prospecting</h1>
+        <p class="lede">Cold email, calling, LinkedIn. Proactively creating conversations with leaders not yet connected to Lushin.</p>
+        <span class="pill coral" style="margin-top:6px">Cadence · Daily</span>
+
+        <div class="navy-panel" style="margin-top:26px">
+          <div class="lbl">How opportunities are uncovered</div>
+          <ul class="clean"><li>Reach out to leaders who fit the ideal client profile</li><li>Lead with a specific business problem they're likely experiencing</li><li>Create recognition — don't pitch services</li><li>Use early responses to diagnose whether a real issue exists</li></ul>
+          <div class="lbl">What the salesperson does</div>
+          <ul class="clean"><li>Targets the right roles (CEO, VP Sales, Sales Leadership)</li><li>Opens with a clear problem pattern, not a value proposition</li><li>Keeps outreach short and easy to respond to</li><li>Focuses on starting a conversation to determine if a meeting makes sense</li><li>Sets the meeting before the call ends — or disqualifies</li></ul>
+        </div>
+        <div class="keyidea" style="margin-top:20px"><span class="k">Next</span><p>Lead every cold touch with your <a href="#" data-go="commercial">30‑Second Commercial</a> — the problem pattern is the hook.</p></div>
+      </section>
+
+      <!-- ========== 30-SEC COMMERCIAL (BUILDER) ========== -->
+      <section class="panel" id="p-commercial" data-title="30-Second Commercial">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">30‑Second Commercial</h1>
+        <p class="lede">Lead with a problem pattern, not a question. Build yours below — then copy it straight into outreach or a call opener.</p>
+
+        <div class="tool" style="margin-top:26px">
+          <div class="tool-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 10v4h4l5 4V6L7 10H3zM16 8a5 5 0 0 1 0 8"/></svg>
+            <div><h3>Commercial Builder</h3><p>Fill the blanks. The preview rewrites itself live.</p></div>
+          </div>
+          <div class="tool-body">
+            <div class="field">
+              <label>Who you help <span class="hint">— role + situation</span></label>
+              <input id="cWho" type="text" value="sales leaders" placeholder="e.g. VPs of Sales of growing teams">
+            </div>
+            <div class="field">
+              <label>The frustration they feel</label>
+              <input id="cFrust" type="text" value="they've hired great people, but they're not getting great or consistent results" placeholder="what's keeping them up at night">
+            </div>
+            <div class="field">
+              <label>Reason 1 <span class="hint">— a likely cause</span></label>
+              <textarea id="cR1">They're not generating enough new business — and they're not sure if it's the strategy or the skills of the people deploying it.</textarea>
+            </div>
+            <div class="field">
+              <label>Reason 2</label>
+              <textarea id="cR2">Or they're filling the top of the funnel, but deals get stuck in the middle and they aren't sure how to keep them moving to the finish line.</textarea>
+            </div>
+            <div class="field">
+              <label>Reason 3 <span class="hint">— optional</span></label>
+              <textarea id="cR3">If deals do make it to the end, their people often have to discount and sacrifice margin to win the business.</textarea>
+            </div>
+            <div class="field">
+              <label>Closing question</label>
+              <input id="cClose" type="text" value="Are any of those relevant to you?" placeholder="the soft close">
+            </div>
+
+            <label style="font-size:.82rem;font-weight:600;color:var(--ink);display:block;margin:6px 0 6px">Your commercial</label>
+            <div class="preview" id="cPreview"></div>
+            <div class="btnrow">
+              <button class="btn btn-primary" id="cCopy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy commercial
+              </button>
+              <button class="btn btn-ghost" id="cReset">Reset to example</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== NETWORKING ========== -->
+      <section class="panel" id="p-networking" data-title="Networking">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Networking</h1>
+        <p class="lede">Local business & leadership communities. Consistent proximity to decision‑makers — chambers (selectively), leadership councils, curated local groups.</p>
+
+        <div class="grid g2" style="margin-top:26px">
+          <div class="card">
+            <h3 class="sub" style="margin-top:0">Why it works</h3>
+            <ul class="clean"><li>Consistent proximity builds trust</li><li>Access to CEOs, owners, and senior leaders</li></ul>
+          </div>
+          <div class="card">
+            <h3 class="sub" style="margin-top:0">What to look for</h3>
+            <ul class="clean"><li>Rooms with decision‑makers, not vendors</li><li>Groups with repeat attendance, not one‑off events</li></ul>
+          </div>
+        </div>
+
+        <h2 class="sec">Example groups</h2>
+        <div class="grid" style="gap:14px">
+          <div class="card" style="padding:18px 22px"><h4 style="margin:0 0 4px;color:var(--navy)">Indy Chamber</h4><p class="muted" style="margin:0;font-size:.92rem">A central hub for regional business networking — 90+ events a year. Best use: smaller, curated events over large mixers.</p></div>
+          <div class="card" style="padding:18px 22px"><h4 style="margin:0 0 4px;color:var(--navy)">1 Million Cups</h4><p class="muted" style="margin:0;font-size:.92rem">Every Wednesday — a space for entrepreneurs to gather, work through challenges, and find opportunities.</p></div>
+          <div class="card" style="padding:18px 22px"><h4 style="margin:0 0 4px;color:var(--navy)">St. Louis Regional Chamber</h4><p class="muted" style="margin:0;font-size:.92rem">The largest business org in the region. Best use: targeted events, not broad attendance.</p></div>
+        </div>
+      </section>
+
+      <!-- ========== STRATEGIC PARTNERSHIPS ========== -->
+      <section class="panel" id="p-partnerships" data-title="Strategic Partnerships">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Strategic Partnerships</h1>
+        <p class="lede">A relationship with a third party who has access to your ideal client, encounters problems you solve, and is motivated to introduce you consistently.</p>
+
+        <div class="grid g2" style="margin-top:26px">
+          <div class="navy-panel">
+            <h3 style="margin-top:0">"Sell‑through" clients</h3>
+            <p style="color:#cdd5ee;margin-bottom:14px">Clients who reach your ideal buyers on your behalf.</p>
+            <ul class="clean"><li>Sell products/services through other vendors</li><li>Support dealer, broker, or partner networks</li><li>Have influence across multiple companies, not just their own</li></ul>
+            <div class="lbl">What you do</div>
+            <ul class="clean"><li>Speak at partner meetings</li><li>Run workshops for their network</li><li>Join annual or regional events</li></ul>
+          </div>
+          <div class="navy-panel">
+            <h3 style="margin-top:0">Leadership & org consultants</h3>
+            <p style="color:#cdd5ee;margin-bottom:14px">Advisors who surface the problems we finish.</p>
+            <ul class="clean"><li>Culture consultants</li><li>HR / org‑design advisors</li><li>Executive coaches</li></ul>
+            <div class="lbl">Why they matter</div>
+            <ul class="clean"><li>They uncover leadership and performance issues</li><li>They often stop short of execution — that's our entry</li></ul>
+          </div>
+        </div>
+
+        <div class="script">
+          <div class="tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>The partner ask</div>
+          <p>"We've seen good traction with your team on this. Do you think this would be relevant for your partners or vendor network too?"</p>
+        </div>
+      </section>
+
+      <!-- ========== CLIENT EXPANSION ========== -->
+      <section class="panel" id="p-expansion" data-title="Client Expansion">
+        <div class="eyebrow">Prospecting</div>
+        <h1 class="page">Client Expansion</h1>
+        <p class="lede">Growth of current accounts, driven by observable gaps. Match the gap to the next piece of work.</p>
+
+        <h2 class="sec">Common areas</h2>
+        <div class="grid g2">
+          <div class="card" style="padding:18px 22px"><span class="pill sky">Hiring gaps</span><p class="muted" style="margin:12px 0 0;font-size:.92rem">Sales hiring licenses (OMG) → hiring support</p></div>
+          <div class="card" style="padding:18px 22px"><span class="pill sky">Skill reinforcement gaps</span><p class="muted" style="margin:12px 0 0;font-size:.92rem">Yoodli AI roleplay</p></div>
+          <div class="card" style="padding:18px 22px"><span class="pill sky">Execution gaps</span><p class="muted" style="margin:12px 0 0;font-size:.92rem">Half‑day sessions — targeted reinforcement, workshops</p></div>
+          <div class="card" style="padding:18px 22px"><span class="pill sky">Post‑sale / retention gaps</span><p class="muted" style="margin:12px 0 0;font-size:.92rem">Customer success / project management training</p></div>
+        </div>
+
+        <h2 class="sec">What good looks like</h2>
+        <ul class="clean">
+          <li>Expansion conversations happen naturally inside existing dialogue</li>
+          <li>The client connects the problem before you pitch the solution</li>
+          <li>Additional work feels like a continuation, not a new sale</li>
+        </ul>
+      </section>
+
+      <!-- ========== SALES PROCESS (ROAD) ========== -->
+      <section class="panel" id="p-process" data-title="Sales Process">
+        <div class="eyebrow">The Sale</div>
+        <h1 class="page">Sales Process</h1>
+        <p class="lede">The road from a first conversation to a closable deal, with a gate at each turn. Click a stage to open it.</p>
+
+        <div class="road" id="road" style="margin-top:30px">
+          <div class="stage">
+            <div class="rail"><div class="marker m-uc">1</div><div class="line"></div></div>
+            <div class="stage-card open">
+              <button class="stage-head">
+                <span class="gate gate-uc">Stage 1 · Unique Conversation</span>
+                <h3>Unique Conversation</h3>
+                <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="stage-body"><div class="stage-body-inner"><ol>
+                <li>30‑Second Commercial</li>
+                <li>Pain Indicator uncovered</li>
+                <li>Example of the pain indicator given</li>
+                <li>High‑level impact</li>
+                <li>Decision‑maker in the next call</li>
+                <li>Post‑sell the appointment</li>
+                <li>Book it</li>
+              </ol></div></div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="rail"><div class="marker m-q">◆</div><div class="line"></div></div>
+            <div class="stage-card">
+              <button class="stage-head">
+                <span class="gate gate-q">Gate · Qualified</span>
+                <h3>Qualified</h3>
+                <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="stage-body"><div class="stage-body-inner">
+                <p class="muted" style="margin:6px 0 10px"><b style="color:var(--navy)">Homework sent</b> with a due date agreed to — the qualifying gate before the deep conversation.</p>
+                <ol>
+                  <li>UFC (up‑front contract)</li>
+                  <li>Pain uncovered
+                    <ol type="a"><li>What</li><li>Why</li><li>Impact</li></ol>
+                  </li>
+                  <li>3–5 "I don't know" responses</li>
+                  <li>Understand the decision process</li>
+                  <li>Reverse ROI for questions answered</li>
+                  <li>Clear next steps</li>
+                </ol>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="rail"><div class="marker m-c">✓</div></div>
+            <div class="stage-card">
+              <button class="stage-head">
+                <span class="gate gate-c">Gate · Closable</span>
+                <h3>Closable</h3>
+                <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="stage-body"><div class="stage-body-inner"><ol>
+                <li>Expectations for info collected</li>
+                <li>Due date to get info</li>
+                <li>Team announcement date</li>
+                <li>SEIA completion date</li>
+                <li>Review date</li>
+                <li>Expectations for review</li>
+              </ol></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PRE-CALL PLAN (WORKSHEET) ========== -->
+      <section class="panel" id="p-precall" data-title="Pre-Call Plan">
+        <div class="eyebrow">The Sale</div>
+        <h1 class="page">Pre‑Call Plan</h1>
+        <p class="lede"><i>Luck is when preparation meets opportunity.</i> Fill this before every meeting — then copy or print it to bring along.</p>
+
+        <div class="tool" style="margin-top:26px">
+          <div class="tool-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3 8-8M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <div><h3>Pre‑Call Worksheet</h3><p>Lives in this session only. Copy or print before you close the tab.</p></div>
+          </div>
+          <div class="tool-body" id="wsForm">
+            <div class="ws-q"><div class="qlabel">Ideal outcome</div><div class="qsub">What's my ideal outcome for this meeting?</div><textarea data-ws="Ideal outcome"></textarea></div>
+
+            <div class="ws-q"><div class="qlabel">Up‑front contract</div><div class="qsub">Time · agenda (theirs + yours) · outcome. What decisions need to be made, and what action follows?</div><textarea data-ws="Up-front contract"></textarea></div>
+
+            <div class="ws-q"><div class="qlabel">Compelling reason</div><div class="qsub">What problem is the prospect trying to solve? How is it impacting their business and their role?</div><textarea data-ws="Compelling reason"></textarea></div>
+
+            <div class="ws-q"><div class="qlabel">Questions I need to ask</div><div class="qsub">…to achieve my ideal outcome.</div><textarea data-ws="My questions"></textarea></div>
+
+            <div class="ws-q"><div class="qlabel">Questions they may ask — and my response</div><div class="qsub">How can I reverse it? What question could I ask to diffuse it before they raise it?</div><textarea data-ws="Their questions + my response"></textarea></div>
+
+            <div class="ws-q"><div class="qlabel">My mindset</div><div class="qsub">Is it productive? If not, what needs to change?</div><textarea data-ws="Mindset"></textarea></div>
+
+            <div class="btnrow">
+              <button class="btn btn-primary" id="wsCopy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy plan
+              </button>
+              <button class="btn btn-ghost" onclick="window.print()">Print</button>
+              <button class="btn btn-ghost" id="wsClear">Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== HOMEWORK ========== -->
+      <section class="panel" id="p-homework" data-title="A Guide to the Homework">
+        <div class="eyebrow">The Sale</div>
+        <h1 class="page">A Guide to the Homework</h1>
+        <p class="lede">The pre‑meeting form creates mutual commitment, gathers context, and filters out uncommitted prospects.</p>
+
+        <div class="script">
+          <div class="tag">UFC — set it up</div>
+          <p>"Here's what I suggest for next steps. I'll send over a short form ahead of our conversation. It'll take a few minutes and gives me some context so we can make the time useful for you. If you're good with filling that out, we'll keep the meeting. If not, no problem — we can always revisit down the road."</p>
+        </div>
+
+        <h2 class="sec">Using the responses</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3 class="sub" style="margin-top:0">Review for</h3>
+            <ul class="clean"><li>Stated problems</li><li>Inconsistencies or vagueness</li><li>Level of seriousness / urgency</li></ul>
+          </div>
+          <div class="card">
+            <h3 class="sub" style="margin-top:0">Prepare</h3>
+            <ul class="clean"><li>2–3 follow‑up questions</li><li>Where to go deeper</li><li>Where to challenge</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ROAD BLOCKS ========== -->
+      <section class="panel" id="p-roadblocks" data-title="Road Blocks">
+        <div class="eyebrow">The Sale</div>
+        <h1 class="page">Handling Road Blocks</h1>
+        <p class="lede">The objections you'll actually hear, with the moves that work. Search to jump straight to one.</p>
+        <input class="search" id="rbSearch" type="text" placeholder="Search road blocks — e.g. consensus, HR, info…" style="margin-top:18px;background:#fff;border:1px solid var(--line);color:var(--ink);background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2215%22 height=%2215%22 fill=%22none%22 stroke=%22%237c8295%22 stroke-width=%222%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%227%22/%3E%3Cpath d=%22m21 21-4.3-4.3%22/%3E%3C/svg%3E')">
+
+        <div id="rbList" style="margin-top:20px">
+
+          <div class="acc" data-kw="ceo president not involved start owner leadership meeting decision">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>CEO / President not involved from the start</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">1 · Build the pain step from the start</div><div class="lineq">"Does the CEO/Prez/Owner know why we're talking?"</div><div class="lineq">"If they were in this conversation, what do you think they'd be saying?"</div><div class="lineq">"How often does this stuff come up in monthly leadership meetings?"</div></div>
+              <div class="qa"><div class="q">2 · Uncover personal pain for whoever you're in front of</div><div class="lineq">"How does this impact you personally?"</div><div class="lineq">"What happens to you if this stuff doesn't change?"</div></div>
+              <div class="qa"><div class="q">3 · Understand the decision process and influence</div><div class="lineq">"How will this decision be made internally?"</div><div class="lineq">"What happens if you want to move forward, but the CEO doesn't?"</div></div>
+              <div class="qa"><div class="q">4 · Get the other DM in the room</div><div class="lineq">"Has this conversation been helpful to you?" → (yes) "How?" — get specifics</div><div class="lineq">"Any reason we'd prevent your CEO/Prez/Owner from having a similarly beneficial experience?"</div></div>
+              <div class="qa"><div class="q">5 · Schedule it.</div></div>
+            </div></div>
+          </div>
+
+          <div class="acc" data-kw="consensus team buy-in agreement budget initiative everyone agree">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>They want to get consensus</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">Make sure they know they aren't going to get it</div><div class="lineq">"When's the last time you got consensus on an initiative that required MORE from people?"</div>
+              <p class="muted" style="margin:10px 0 0;font-size:.9rem">The problems with consensus:</p>
+              <ul class="arrow"><li>It wasn't the rest of the team's idea</li><li>They don't want to give up budget for something they didn't initiate</li></ul></div>
+            </div></div>
+          </div>
+
+          <div class="acc" data-kw="other sales training companies competitors compare vendors first conversation content results">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>Talking to other sales training companies</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">1 · "How will you decide who to work with?"</div><div class="lineq">"Is it important to work with someone who focuses on results vs. content?"</div><div class="lineq">"How will you determine if someone can hold your team's attention?"</div><div class="lineq">"Pay attention to how each of us is selling you — that's what they'll train your team to do. Which one do you want your team to emulate?"</div></div>
+              <div class="qa"><div class="q">2 · If we're your first conversation</div><div class="lineq">"Cool — how did we get the luxury of going first?"</div><div class="lineq">"Has this conversation been productive? How so?"</div><div class="lineq">"Can I ask a favor? Start off your next conversation the exact same way you did today and see if they even get close to the same spot. What does it tell you if they don't?"</div></div>
+              <div class="qa"><div class="q">3 · If we're NOT your first conversation</div><div class="lineq">"Has this conversation been different than the others? How so? What does that tell you?"</div></div>
+            </div></div>
+          </div>
+
+          <div class="acc" data-kw="hr human resources involved risk reward seat at the table">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>HR is involved</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">Call them to the mat</div><div class="lineq">"I talk with two kinds of HR leaders. One is more concerned with risk than reward — they won't fight for what's best for the company because it might cause too much 'disruption' to the status quo. The other has a seat at the table because they're a trusted decision‑maker who fights for the company, because they're passionate about growth for individuals and the org. Which one are you?"</div></div>
+            </div></div>
+          </div>
+
+          <div class="acc" data-kw="think it over thinking stalled stuck clarity gut decision cns">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>"Think it over"</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">Don't fight it — put time on the calendar for next steps, THEN ask</div><div class="lineq">"Before we go — what's your gut telling you to do?"</div><div class="lineq">"Typically when people are stuck in a decision, it's because they lack clarity. It boils down to one of two things: 1) why do it at all, or 2) why do it with me/us. Where are you stuck?"</div><p class="muted" style="margin:10px 0 0;font-size:.9rem">Then help them through it.</p></div>
+            </div></div>
+          </div>
+
+          <div class="acc" data-kw="industry experience do you work with others vertical sales cycle outcome">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>"Do you work with others in our industry?"</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">Path A · Questioning</div><div class="lineq">"Who do you typically sell to — what role?"</div><div class="lineq">"What's your average sales cycle?"</div><div class="lineq">"What are the common challenges your sellers run into?"</div><div class="lineq">"If you're asking whether we help people who sell to Directors of IT in a longer sales cycle who experience price pressure — yes."</div></div>
+              <div class="qa"><div class="q">Path B · Industry vs. outcome</div><div class="lineq">"Are you more concerned about industry experience, or someone's ability to actually compel your people to change their behavior and implement?"</div></div>
+            </div></div>
+          </div>
+
+          <div class="acc" data-kw="send me information info blow off email pain follow up">
+            <button class="acc-head"><span class="blk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><h3>"Send me some information"</h3><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="qa"><div class="q">Get past the blow‑off and find the real gap</div><div class="lineq">"Happy to. Out of Pain A, Pain B, or Pain C — which information would be most helpful to send?" → "Why is that?"</div><div class="lineq">If guts and humor are strong: "Sure, no problem — it's 6'2", 200lbs. Where do you want me?"</div><div class="lineq">"Is this a test, Bob? How do your sellers handle the request when they get 'send me some info'?"</div></div>
+            </div></div>
+          </div>
+
+          <p id="rbEmpty" class="muted" style="display:none;text-align:center;padding:30px">No road blocks match that search.</p>
+        </div>
+      </section>
+
+      <!-- ========== SELLING THE SEIA ========== -->
+      <section class="panel" id="p-seia" data-title="Selling the SEIA">
+        <div class="eyebrow">The SEIA</div>
+        <h1 class="page">Selling the SEIA</h1>
+        <p class="lede">What you're selling: <b style="color:var(--navy)">clarity on what's actually driving or limiting sales performance.</b></p>
+
+        <h2 class="sec">When to introduce it</h2>
+        <ul class="clean">
+          <li>The prospect has multiple possible issues</li>
+          <li>You're hearing symptoms, not root causes</li>
+          <li>They're guessing at what's broken</li>
+          <li>The problem feels broad or unclear</li>
+        </ul>
+
+        <h2 class="sec">How to introduce it — three moves</h2>
+        <div class="grid g3">
+          <button class="jump" data-go="surface"><span class="go">↗</span><div class="ic"><span style="font-family:Archivo;font-weight:800;color:var(--navy)">1</span></div><h4>Surface the Issue</h4><p>Lead with a problem pattern, then get specific.</p></button>
+          <button class="jump" data-go="challenge"><span class="go">↗</span><div class="ic"><span style="font-family:Archivo;font-weight:800;color:var(--navy)">2</span></div><h4>Challenge the Thinking</h4><p>Create "I don't know" moments around the cause.</p></button>
+          <button class="jump" data-go="position"><span class="go">↗</span><div class="ic"><span style="font-family:Archivo;font-weight:800;color:var(--navy)">3</span></div><h4>Position the SEIA</h4><p>Sell the need, not the tool. Close for the assessment.</p></button>
+        </div>
+
+        <div class="keyidea" style="margin-top:24px"><span class="k">After it's sold</span><p>Provide expectations and create clear next steps — then move into the <a href="#" data-go="rollout">SEIA Roll‑Out</a>.</p></div>
+      </section>
+
+      <!-- ========== SURFACE THE ISSUE ========== -->
+      <section class="panel" id="p-surface" data-title="Surface the Issue">
+        <div class="eyebrow">The SEIA · Step 1</div>
+        <h1 class="page">Surface the Issue</h1>
+        <p class="lede">Lead with a problem pattern, listen, then move from general to specific.</p>
+
+        <div class="navy-panel" style="margin-top:26px">
+          <div class="lbl">1 · Start with a 30‑second commercial</div>
+          <p style="color:#cdd5ee;font-style:italic;margin:0">"We work with VPs of Sales of growing teams who are relying on their managers to drive results without a consistent process — and it usually leads to inconsistent pipelines and missed targets. Curious if that's something you're seeing right now?"</p>
+          <div class="lbl">2 · Let them respond — don't interrupt or redirect too early</div>
+          <ul class="clean"><li>Confirmation — "yeah, that's happening"</li><li>Partial agreement — "some of that"</li><li>Deflection — "not really" (still useful)</li></ul>
+          <div class="lbl">3 · Get specific</div>
+          <ul class="clean"><li>"Where does that show up most for you?"</li><li>"What does that look like across the team?"</li><li>"Is that consistent, or does it vary by rep/manager?"</li></ul>
+          <div class="lbl">4 · Clarify and pin it down — don't accept vague answers</div>
+          <ul class="clean"><li>"Can you give me an example?"</li><li>"How often is that happening?"</li><li>"What's a recent situation where that showed up?"</li></ul>
+        </div>
+
+        <div class="grid g2" style="margin-top:20px">
+          <div class="gb good"><h3 style="font-size:1.05rem"><span class="badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5"/></svg></span>What good looks like</h3>
+            <ul><li>They engage with your problem pattern</li><li>They describe how it shows up in their world</li><li>You can restate their issue in one sentence</li></ul></div>
+          <div class="gb bad"><h3 style="font-size:1.05rem"><span class="badge"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12"/></svg></span>What to avoid</h3>
+            <ul><li>Starting with generic questions ("how's sales?")</li><li>Explaining what you do before they engage</li><li>Moving on too quickly from vague answers</li><li>Jumping to solutions</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ========== CHALLENGE THE THINKING ========== -->
+      <section class="panel" id="p-challenge" data-title="Challenge the Thinking">
+        <div class="eyebrow">The SEIA · Step 2</div>
+        <h1 class="page">Challenge the Thinking</h1>
+        <p class="lede">Create enough uncertainty around the cause that the prospect realizes they don't actually know what's driving it. That builds the case for data.</p>
+        <p class="muted" style="font-weight:600;color:var(--coral)">AP's questions that build the case for the SEIA</p>
+
+        <div class="navy-panel" style="margin-top:18px">
+          <div class="lbl">1 · Let them state the cause</div>
+          <ul class="clean"><li>"We need better people."</li><li>"We need more activity."</li><li>"We need more training."</li></ul>
+          <div class="lbl">2 · Move to specific, uncomfortable questions</div>
+          <ul class="clean"><li>"What skillsets are your people missing to qualify stronger?"</li><li>"Who on your team can consistently sell on value?"</li><li>"What's missing for them to sell consultatively?"</li></ul>
+          <div class="lbl">3 · Expose what they don't know</div>
+          <ul class="clean"><li>"Do you know if this is a skill issue or something else?"</li><li>"Is it a case of lacking the guts to go there, or the skills to implement?"</li></ul>
+          <div class="lbl">4 · Contrast and create gaps</div>
+          <ul class="clean"><li>"What's different between your top and bottom performers?"</li><li>"How far away is this group from overachieving?"</li><li>"Where are things breaking down most right now?"</li></ul>
+          <div class="lbl">5 · Expand beyond the individual</div>
+          <ul class="clean"><li>"What impact is leadership having on the team?"</li><li>"How are your people actually being motivated today?"</li><li>"How consistent is that across the group?"</li></ul>
+        </div>
+
+        <div class="grid g2" style="margin-top:20px">
+          <div class="card"><h3 class="sub" style="margin-top:0">What you're creating</h3><ul class="clean"><li>Multiple moments where they realize "I don't know"</li><li>Gaps between perception and reality</li><li>Curiosity about what's actually driving performance</li></ul></div>
+          <div class="card"><h3 class="sub" style="margin-top:0">What good looks like</h3><ul class="clean"><li>They hesitate or pause before answering</li><li>They give partial answers or admit uncertainty</li><li>Their original explanation starts to weaken</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ========== POSITION THE SEIA ========== -->
+      <section class="panel" id="p-position" data-title="Position the SEIA">
+        <div class="eyebrow">The SEIA · Step 3</div>
+        <h1 class="page">Position the SEIA</h1>
+        <p class="lede">Sell the need, not the tool. Before you position it, the prospect should have defined the impact, shown gaps in what they know about the fix, and said "I don't know" — explicitly or implicitly. If not, go back.</p>
+
+        <div class="script"><div class="tag">The transition</div><p>"Based on what you're describing, it sounds like there are a few unknowns around what's actually driving this."</p></div>
+        <div class="script"><div class="tag">Position the need — not the tool</div><p>"Most teams we talk to are making decisions based on what they think is happening, not what's actually driving performance."</p></div>
+        <div class="script"><div class="tag">Introduce the SEIA, simply</div><p>"Would it benefit you to know exactly what's going on?"</p></div>
+        <div class="script"><div class="tag">Close for the next step</div><p>"What I'd suggest is we start with the assessment. Worst case, you get clarity. Best case, we identify exactly where to focus to improve results. Would it make sense to take a look at that first?"</p></div>
+      </section>
+
+      <!-- ========== ROLL-OUT ========== -->
+      <section class="panel" id="p-rollout" data-title="SEIA Roll-Out & Expectations">
+        <div class="eyebrow">The SEIA</div>
+        <h1 class="page">SEIA Roll‑Out</h1>
+        <p class="lede">Once it's sold, expectations and dates create the path. Here's the five‑week arc.</p>
+
+        <div class="tl" style="margin-top:30px">
+          <div class="tl-item">
+            <div class="tl-week">Week 1</div>
+            <div class="tl-rail"><div class="tl-node"></div><div class="tl-line"></div></div>
+            <div class="tl-card"><h4>Information gathering</h4>
+              <ul class="clean" style="margin:0"><li>Strategy Sheet → sales leaders</li><li>Role Specification Sheet → managers</li><li>Systems & Processes → sales managers</li><li>Team Data Sheet → sales managers</li></ul></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 2</div>
+            <div class="tl-rail"><div class="tl-node"></div><div class="tl-line"></div></div>
+            <div class="tl-card"><h4>Announcement made to team</h4>
+              <ul class="clean" style="margin:0"><li>Sales manager makes the announcement</li><li>Roll‑out language template available if they want it</li><li>Video from associate (optional)</li></ul></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Weeks 2–4</div>
+            <div class="tl-rail"><div class="tl-node"></div><div class="tl-line"></div></div>
+            <div class="tl-card"><h4>Assessments completed</h4>
+              <ul class="clean" style="margin:0"><li>Provide two full weeks for completion</li><li>Client Services updates the client on status throughout</li></ul></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 5</div>
+            <div class="tl-rail"><div class="tl-node"></div></div>
+            <div class="tl-card"><h4>Leadership review meeting</h4>
+              <p class="muted" style="margin:0">SEIA review with the leadership team.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ONE LINERS ========== -->
+      <section class="panel" id="p-oneliners" data-title="One Liners">
+        <div class="eyebrow">Quick Reference</div>
+        <h1 class="page">One Liners</h1>
+        <p class="lede">Sharp comebacks for the moments that come up again and again.</p>
+
+        <div class="grid g2" style="margin-top:26px">
+          <div class="ol">
+            <div class="trigger"><span class="d"></span>When they ask about hiring</div>
+            <p class="muted" style="margin:0 0 8px;font-size:.92rem">"Why are so many of the people you're hiring not working out?"</p>
+            <div class="comeback">"Before you go out and hire the next 20, shouldn't we figure out why the last 20 aren't working out?"</div>
+            <div class="comeback">"Did you hire them that way, or make them that way?"</div>
+          </div>
+          <div class="ol">
+            <div class="trigger"><span class="d"></span>When they say they have to discount</div>
+            <div class="comeback">"What's so repulsive about your stuff that they have to discount?"</div>
+          </div>
+          <div class="ol tbd">
+            <div class="trigger"><span class="d"></span>More coming</div>
+            <p class="muted" style="margin:0;font-size:.9rem">Additional one‑liners are still being built out in the playbook.</p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span id="toastMsg">Copied</span></div>
+
+<script>
+(function(){
+  // ---------- NAV MODEL ----------
+  var groups = [
+    {label:"Start Here", items:[
+      ["home","Home"],["overview","Company Overview"],["approach","Our Approach — 4S"],
+      ["sell","What We Sell"],["target","Target Prospect"]
+    ]},
+    {label:"Prospecting", items:[
+      ["prospecting","All Strategies"],["freetalks","Free Talks"],["referrals","Referrals"],
+      ["cold","Cold Prospecting"],["commercial","30‑Second Commercial"],["networking","Networking"],
+      ["partnerships","Strategic Partnerships"],["expansion","Client Expansion"]
+    ]},
+    {label:"The Sale", items:[
+      ["process","Sales Process"],["precall","Pre‑Call Plan"],["homework","The Homework"],["roadblocks","Road Blocks"]
+    ]},
+    {label:"The SEIA", items:[
+      ["seia","Selling the SEIA"],["surface","Surface the Issue"],["challenge","Challenge the Thinking"],
+      ["position","Position the SEIA"],["rollout","Roll‑Out & Expectations"]
+    ]},
+    {label:"Quick Reference", items:[
+      ["oneliners","One Liners"]
+    ]}
+  ];
+
+  var nav = document.getElementById('nav');
+  groups.forEach(function(g){
+    var gd = document.createElement('div'); gd.className='nav-group';
+    var lab = document.createElement('div'); lab.className='nav-group-label'; lab.textContent=g.label;
+    gd.appendChild(lab);
+    g.items.forEach(function(it){
+      var b=document.createElement('button'); b.className='nav-link'; b.dataset.go=it[0];
+      b.innerHTML='<span class="dot"></span>'+it[1];
+      gd.appendChild(b);
+    });
+    nav.appendChild(gd);
+  });
+
+  // ---------- ROUTING ----------
+  var panels = document.querySelectorAll('.panel');
+  var crumb = document.getElementById('crumb');
+  function go(id){
+    var target = document.getElementById('p-'+id);
+    if(!target){ id='home'; target=document.getElementById('p-home'); }
+    panels.forEach(function(p){p.classList.remove('active')});
+    target.classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(function(l){
+      l.classList.toggle('active', l.dataset.go===id);
+    });
+    var title = target.getAttribute('data-title')||'';
+    crumb.innerHTML = id==='home' ? 'Lushin Sales Playbook <b>· 2026</b>' : 'Playbook · <b>'+title+'</b>';
+    if(location.hash !== '#'+id){ history.replaceState(null,'','#'+id); }
+    document.querySelector('.content').scrollIntoView({behavior:'auto',block:'start'});
+    window.scrollTo(0,0);
+    closeNav();
+  }
+  // delegate all [data-go]
+  document.body.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if(t){ e.preventDefault(); go(t.dataset.go); }
+  });
+  window.addEventListener('hashchange', function(){ go(location.hash.replace('#','')||'home'); });
+
+  // ---------- MOBILE NAV ----------
+  var sidebar=document.getElementById('sidebar'), scrim=document.getElementById('scrim');
+  function openNav(){sidebar.classList.add('open');scrim.classList.add('show');}
+  function closeNav(){sidebar.classList.remove('open');scrim.classList.remove('show');}
+  document.getElementById('hamburger').addEventListener('click',openNav);
+  scrim.addEventListener('click',closeNav);
+
+  // ---------- SIDEBAR SEARCH ----------
+  document.getElementById('navSearch').addEventListener('input', function(e){
+    var q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.nav-group').forEach(function(g){
+      var any=false;
+      g.querySelectorAll('.nav-link').forEach(function(l){
+        var match = l.textContent.toLowerCase().indexOf(q)>-1;
+        l.classList.toggle('is-hidden', q && !match);
+        if(match) any=true;
+      });
+      g.classList.toggle('is-hidden', q && !any);
+    });
+  });
+
+  // ---------- ACCORDIONS (stages + road blocks) ----------
+  function wireAccordion(headSel, cardSel, bodySel){
+    document.querySelectorAll(headSel).forEach(function(h){
+      h.addEventListener('click', function(){
+        var card=h.closest(cardSel);
+        var body=card.querySelector(bodySel);
+        var isOpen=card.classList.contains('open');
+        card.classList.toggle('open');
+        body.style.maxHeight = isOpen ? null : body.scrollHeight+'px';
+      });
+    });
+  }
+  wireAccordion('.stage-head','.stage-card','.stage-body');
+  wireAccordion('.acc-head','.acc','.acc-body');
+  // open the first stage on load
+  var firstStage=document.querySelector('.stage-card.open .stage-body');
+  if(firstStage){ requestAnimationFrame(function(){ firstStage.style.maxHeight=firstStage.scrollHeight+'px'; }); }
+
+  // ---------- ROAD BLOCK SEARCH ----------
+  document.getElementById('rbSearch').addEventListener('input', function(e){
+    var q=e.target.value.trim().toLowerCase(), shown=0;
+    document.querySelectorAll('#rbList .acc').forEach(function(a){
+      var hay=(a.dataset.kw+' '+a.querySelector('h3').textContent).toLowerCase();
+      var ok = hay.indexOf(q)>-1;
+      a.classList.toggle('is-hidden', q && !ok);
+      if(ok) shown++;
+    });
+    document.getElementById('rbEmpty').style.display = (q && shown===0) ? 'block':'none';
+  });
+
+  // ---------- TOAST ----------
+  var toast=document.getElementById('toast'), toastMsg=document.getElementById('toastMsg'), tTimer;
+  function ping(msg){ toastMsg.textContent=msg||'Copied'; toast.classList.add('show'); clearTimeout(tTimer); tTimer=setTimeout(function(){toast.classList.remove('show')},1900); }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ping('Copied to clipboard')},function(){fallback(txt)});
+    } else { fallback(txt); }
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');ping('Copied to clipboard')}catch(e){ping('Press ⌘/Ctrl + C')}
+    document.body.removeChild(ta);
+  }
+
+  // ---------- 30-SEC COMMERCIAL BUILDER ----------
+  var cIds=['cWho','cFrust','cR1','cR2','cR3','cClose'];
+  var cDefaults={};
+  cIds.forEach(function(id){ cDefaults[id]=document.getElementById(id).value; });
+  function buildCommercial(){
+    var who=val('cWho'), frust=val('cFrust'), r1=val('cR1'), r2=val('cR2'), r3=val('cR3'), close=val('cClose');
+    var out='';
+    if(who||frust){ out += 'We help '+(who||'[who you help]')+' who are frustrated because '+(frust||'[the frustration]')+'.\n\n'; }
+    var reasons=[r1,r2,r3].filter(Boolean);
+    if(reasons.length){ out += 'That can happen for a few reasons, but the major ones are:\n\n'+reasons.join('\n\n')+'\n\n'; }
+    if(close){ out += close; }
+    return out.trim();
+  }
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function renderCommercial(){
+    var pv=document.getElementById('cPreview'); var txt=buildCommercial();
+    if(txt){ pv.textContent=txt; pv.classList.remove('empty'); }
+    else { pv.textContent='Fill the fields above to build your commercial.'; pv.classList.add('empty'); }
+  }
+  cIds.forEach(function(id){ document.getElementById(id).addEventListener('input',renderCommercial); });
+  document.getElementById('cCopy').addEventListener('click',function(){ var t=buildCommercial(); if(t) copyText(t); else ping('Nothing to copy yet'); });
+  document.getElementById('cReset').addEventListener('click',function(){ cIds.forEach(function(id){document.getElementById(id).value=cDefaults[id];}); renderCommercial(); ping('Reset to example'); });
+  renderCommercial();
+
+  // ---------- PRE-CALL WORKSHEET ----------
+  function buildWorksheet(){
+    var lines=['PRE-CALL PLAN','"Luck is when preparation meets opportunity."',''];
+    document.querySelectorAll('#wsForm textarea[data-ws]').forEach(function(ta){
+      lines.push(ta.dataset.ws.toUpperCase());
+      lines.push(ta.value.trim()||'—');
+      lines.push('');
+    });
+    return lines.join('\n').trim();
+  }
+  document.getElementById('wsCopy').addEventListener('click',function(){ copyText(buildWorksheet()); });
+  document.getElementById('wsClear').addEventListener('click',function(){
+    document.querySelectorAll('#wsForm textarea[data-ws]').forEach(function(ta){ta.value='';});
+    ping('Worksheet cleared');
+  });
+
+  // ---------- BOOT ----------
+  go(location.hash.replace('#','')||'home');
+})();
+</script>
+</body>
+</html>
